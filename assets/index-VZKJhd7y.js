@@ -81,7 +81,7 @@ void main(){
  </div>`,ro={play:'<path fill="currentColor" stroke="none" d="M5 2L22 12 5 22Z"/>',settings:'<circle cx="12" cy="12" r="3.4"/><path d="M9 2h6l.6 2.6 2 .98 2.6-.52 2.4 4.3-1.87 2.1v1.2l1.87 2.1-2.4 4.3-2.6-.52-2 .98L15 22H9l-.6-2.48-2-.98-2.6.52-2.4-4.3 1.87-2.1v-1.2L1.4 9.36l2.4-4.3 2.6.52 2-.98Z"/>',sound:'<path d="M2 9h4l5-5v16l-5-5H2Z M15 8q4 4 0 8 M18 4q8 8 0 16"/>',mute:'<path d="M2 9h4l5-5v16l-5-5H2Z M16 9l6 6m-6 0 6-6"/>',rain:'<path d="M5 15a5 5 0 0 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 2 8M9 13l-3 7m8-7-3 7m8-3-2 5"/>',pause:'<path stroke-width="4" d="M8 4v16m8-16v16"/>',bolt:'<path d="M14 1 4 14h7l-1 9 10-13h-7Z"/>',heart:'<path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/>',keys:'<rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M7 15h10"/>'},_=e=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">${ro[e]}</svg>`,W=(e,t,n,c=!1)=>`<button data-action="${e}" class="bar ${c?"primary":""}">${_(n)}${t}</button>`,so=[["W A S D","Move"],["Shift","Sprint"],["Mouse / right drag","Look & aim"],["Wheel","Camera distance"],["Left click · hold","Atomic breath"],["Space","Jump Slam"],["Q","Tail smash"],["E","Roar · heal"],["Esc / P","Pause"],["R","Restart"]],co=`
 <main id="menu" hidden>
  <section id="home">
-  <div class="wordmark"><div class="brand"><i></i>ZILORIA</div>
+  <div class="wordmark"><div class="brand"><i></i>ZILLORIA</div>
   <h1>NIGHTFALL</h1>
   <div class="subtitle">CITY DESTRUCTION</div></div>
   ${W("start","Start game","play",!0)}
