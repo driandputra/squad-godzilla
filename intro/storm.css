@@ -1,0 +1,19 @@
+.tools { gap: clamp(12px,1.5vw,28px) }
+#rainSound { min-width:40px; }
+#rainSound[aria-pressed="true"] svg {color: var(--ice)}
+#rainSound[aria-pressed="true"] .off, #rainSound[aria-pressed="false"] .waves {display:none}
+@media (max-width:1230px){ #rainSound span {display:none} }
+@media (max-width:850px){ .tools {gap:1px} }
+@media (max-width:355px){ .tools button {width:36px} }
+.live, #drizzle { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.live { opacity:0; transition:opacity .62s ease-out }
+.playing .live { opacity:1 }
+.playing .poster { visibility:hidden; transition:visibility 0s linear .7s }
+#drizzle {mix-blend-mode:screen}
+.entering body::after {
+  content:""; position:fixed; inset:0; z-index:50; background:#030c19;
+  animation:enter .5s ease-in both;
+}
+@keyframes enter { from {opacity:0} to {opacity:1} }
+@media (prefers-reduced-motion:reduce){ .entering body::after {animation:none} }
+

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040c17">
+  <meta name="description" content="Jelajahi Kairo Bay, kenali kemampuan Zilloria, dan lihat cara tim kami membangun game aksi voxel 3D dengan Three.js.">
+  <title>Zilloria: Nightfall — City Destruction</title>
+  <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./intro/style.css">
+  <link rel="stylesheet" href="./intro/storm.css">
+  <link rel="stylesheet" href="./intro/team.css">
+  <script defer src="./intro/weather.js"></script>
+  <script defer src="./intro/rain-audio.js"></script>
+  <script defer src="./intro/team.js"></script>
+  <script defer src="./intro/intro.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 42 38"><path fill="currentColor" stroke="none" d="M9 2H42L15 28H33L26 36H-1L26 10H2ZM2 14H16L8 22H0ZM33 16H41L39 24H25Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3q0-1.5 1.5-.7l15 9q1 .7 0 1.4l-15 9Q5 22.5 5 21Z"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5.5h10c3 0 3.9 2.7 4.6 6l1 5.3c.4 2.9-2.2 3.9-4 2l-3.3-3.3H8.7l-3.3 3.3c-1.8 1.9-4.4.9-4-2l1-5.3c.7-3.3 1.6-6 4.6-6Z"/><path d="M5 10.5h4m-2-2v4m9-1h.1m2-2h.1" stroke-width="2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#beranda" aria-label="Zilloria, beranda"><svg aria-hidden="true"><use href="#logo"/></svg>Zilloria</a>
+  <nav id="nav" aria-label="Navigasi utama">
+    <a href="#beranda" aria-current="location">Beranda</a>
+    <a href="#tentang">Tentang Game</a>
+    <a href="#kemampuan">Kemampuan</a>
+    <a href="#proses">Pengembangan</a>
+    <a href="#tim">Tim Kami</a>
+  </nav>
+  <div class="tools">
+    <button id="rainSound" type="button" aria-label="Suara hujan" title="Aktifkan suara hujan" aria-pressed="false" hidden>
+     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 10 5 5m-5 0 5-5"/></svg>
+     <span>Suara Hujan</span>
+    </button>
+    <button id="full" hidden aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Layar Penuh</span></button>
+    <button id="toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="beranda" aria-labelledby="judul">
+  <div class="scene" aria-hidden="true">
+   <img class="poster" src="./intro/nightfall.webp" alt="" fetchpriority="high">
+   <div class="live"><img class="sky" alt=""><canvas id="titan"></canvas><img class="towers" alt=""></div>
+   <canvas id="drizzle"></canvas>
+  </div>
+  <div class="wrap hero">
+   <div class="copy">
+    <div class="label">Game aksi 3D <i></i> Three.js</div>
+    <h1 id="judul">Zilloria<span>Nightfall</span></h1>
+    <p>Kendalikan Zilloria di tengah badai Kairo Bay. Runtuhkan 64 gedung dan hindari puing yang membara.</p>
+    <div class="actions">
+     <a class="btn" href="./game.html"><svg aria-hidden="true"><use href="#play"/></svg>Masuk ke Game</a>
+     <button class="guide" data-controls><svg aria-hidden="true"><use href="#pad"/></svg>Cara Bermain</button>
+    </div>
+   </div>
+   <div class="footline">
+    <dl><div><dt>Distrik</dt><dd>6</dd></div><div><dt>Bangunan</dt><dd>64</dd></div><div><dt>Kemampuan</dt><dd>4</dd></div></dl>
+    <a class="scroll" href="#tentang"><span>Jelajahi Game</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section class="block wrap duo" id="tentang">
+  <div>
+   <div class="label">01 / Tentang game</div>
+   <h2>Malam di Kairo Bay</h2>
+   <p>Zilloria: Nightfall adalah game aksi 3D untuk satu pemain. Kamera mengikuti monster raksasa ini dari belakang saat kamu menyusuri jalanan kota yang diguyur hujan.</p>
+   <p>Hancurkan <strong>64 bangunan di enam distrik</strong> untuk menang. Setiap tahap kerusakan menambah skor. Begitu gedung runtuh, menjauhlah dari puing panas agar kesehatanmu tidak habis.</p>
+   <button class="textlink" data-controls><svg aria-hidden="true"><use href="#pad"/></svg>Lihat kontrol PC dan HP</button>
+  </div>
+  <figure><img src="./intro/city.webp" loading="lazy" width="1088" height="660" alt="Zilloria di antara gedung-gedung Kairo Bay dilihat dari atas"><figcaption>Kairo Bay <b>/</b> Tampilan dalam game</figcaption></figure>
+ </section>
+ <section class="block wrap" id="kemampuan">
+  <div class="label">02 / Kemampuan</div>
+  <h2>Empat cara menyerang</h2>
+  <div class="duo moves">
+   <figure><img id="movePic" src="./intro/beam.webp" loading="lazy" width="1088" height="660" alt="Zilloria menembakkan sinar energi biru"><figcaption id="moveName">01 <b>/</b> Atomic Breath</figcaption></figure>
+   <div class="skills">
+    <details name="skill" open data-pic="beam" data-alt="Zilloria menembakkan sinar energi biru">
+     <summary><small>01</small>Atomic Breath<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+     <p>Tahan tombol sampai energi terkumpul. Arahkan sinar biru ke gedung yang jauh, lalu lepaskan untuk mengisi ulang energi.</p>
+     <div class="keys">PC <kbd>Tahan klik kiri</kbd> HP <kbd>Tahan Beam</kbd></div>
+    </details>
+    <details name="skill" data-pic="stomp" data-alt="Hantaman Zilloria memicu ledakan di permukaan jalan">
+     <summary><small>02</small>Jump Slam<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+     <p>Zilloria melompat dan menghantam tanah dengan kedua kaki. Gunakan di tengah kumpulan gedung agar gelombang kejut mengenai beberapa sasaran sekaligus.</p>
+     <div class="keys">PC <kbd>Spasi</kbd> HP <kbd>Stomp</kbd></div>
+    </details>
+    <details name="skill" data-pic="tail" data-alt="Ekor panjang Zilloria menyapu gedung di sisinya">
+     <summary><small>03</small>Tail Smash<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+     <p>Ayunkan ekor untuk menghantam gedung di samping dan belakang tubuh. Dekati bangunan sampai ujung ekor bisa menjangkaunya.</p>
+     <div class="keys">PC <kbd>Q</kbd> HP <kbd>Tail</kbd></div>
+    </details>
+    <details name="skill" data-pic="roar" data-alt="Zilloria mengangkat kepala dan mengaum di antara gedung">
+     <summary><small>04</small>Roar<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+     <p>Auman Zilloria merusak bangunan di sekelilingnya sekaligus memulihkan hingga 12 poin kesehatan. Tunggu 7 detik sebelum mengaum lagi.</p>
+     <div class="keys">PC <kbd>E</kbd> HP <kbd>Roar</kbd></div>
+    </details>
+   </div>
+  </div>
+ </section>
+ <section class="block wrap" id="proses">
+  <div class="label">03 / Pengembangan</div>
+  <h2>Dari WSL ke browser</h2>
+  <ol class="steps">
+   <li><h3>WSL &amp; VS Code</h3><p>Kami memulai proyek di lingkungan Linux melalui WSL. Di VS Code, kami memisahkan kode karakter, kota, cuaca, dan kontrol agar tiap bagian bisa dikerjakan sendiri.</p></li>
+   <li><h3>Three.js &amp; WebGL</h3><p>Kode JavaScript menyusun tubuh Zilloria dari balok kecil yang disebut voxel. Sisi yang tersembunyi dibuang dan bidang sejenis digabung agar lebih sedikit permukaan yang perlu digambar.</p></li>
+   <li><h3>Git &amp; GitHub</h3><p>Setiap anggota bisa menyiapkan perubahan dengan <code>git add</code>, mencatatnya lewat <code>git commit</code>, lalu mengirimnya dengan <code>git push</code>. Riwayat commit menunjukkan siapa yang mengubah bagian tertentu.</p></li>
+   <li><h3>Cloudflare Pages</h3><p>Hubungkan repositori GitHub ke Pages dan pilih cabang produksi. Setelah itu, setiap perubahan yang masuk ke cabang tersebut memicu publikasi versi web terbaru secara otomatis.</p></li>
+  </ol>
+  <details class="tech">
+   <summary>Bagaimana game menyesuaikan performa di HP?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+   <p>Mode Auto menyesuaikan resolusi gambar, detail karakter, dan jumlah partikel dengan kemampuan perangkat. Kontrol sentuh menyediakan joystick dan tombol serangan, sementara pemain di laptop bisa memakai keyboard dan mouse.</p>
+  </details>
+ </section>
+ <section class="block wrap" id="tim" aria-labelledby="judul-tim">
+   <h2 id="judul-tim">Tim Kami</h2>
+   <ul class="members"></ul>
+ </section>
+</main>
+<footer><div class="wrap footline">
+ <a class="scroll" href="#beranda"><svg aria-hidden="true"><use href="#arrow"/></svg> Kembali ke atas</a>
+ <a class="btn" href="./game.html"><svg aria-hidden="true"><use href="#play"/></svg>Masuk ke Game</a>
+</div></footer>
+<dialog id="guide" aria-labelledby="guide-title">
+ <form method="dialog"><button aria-label="Tutup panduan"><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+ <div class="label">Panduan kontrol</div>
+ <h2 id="guide-title">Cara bermain</h2>
+ <div class="choose"><button aria-pressed="true" data-mode="pc">PC / Laptop</button><button aria-pressed="false" data-mode="hp">HP / Tablet</button></div>
+ <div id="pc">
+  <dl>
+   <div><dt>Bergerak dan berlari</dt><dd>W A S D + Shift</dd></div>
+   <div><dt>Arah dan jarak kamera</dt><dd>Geser dan gulir mouse</dd></div>
+   <div><dt>Atomic Breath</dt><dd>Tahan klik kiri</dd></div>
+   <div><dt>Jump Slam</dt><dd>Spasi</dd></div>
+   <div><dt>Tail Smash</dt><dd>Q</dd></div>
+   <div><dt>Roar</dt><dd>E</dd></div>
+   <div><dt>Jeda / Mulai ulang</dt><dd>Esc atau P / R</dd></div>
+  </dl>
+ </div>
+ <div id="hp" hidden>
+  <dl>
+   <div><dt>Bergerak</dt><dd>Geser joystick</dd></div>
+   <div><dt>Berlari</dt><dd>Tekan Sprint</dd></div>
+   <div><dt>Putar kamera</dt><dd>Usap area permainan</dd></div>
+   <div><dt>Atomic Breath</dt><dd>Tahan dan geser Beam</dd></div>
+   <div><dt>Jump Slam / Tail Smash</dt><dd>Stomp / Tail</dd></div>
+   <div><dt>Roar</dt><dd>Ketuk Roar</dd></div>
+   <div><dt>Jeda</dt><dd>Ketuk ikon jeda</dd></div>
+  </dl>
+ </div>
+ <p>Hancurkan semua bangunan sebelum kesehatanmu habis. Gunakan Roar untuk memulihkan kesehatan.</p>
+ <a class="btn" href="./game.html"><svg aria-hidden="true"><use href="#play"/></svg>Masuk ke Game</a>
+</dialog>
+</body>
+</html>
