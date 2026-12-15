@@ -1,0 +1,23 @@
+.info-link {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(15px, env(safe-area-inset-left));
+  z-index: 20;
+  color: #e2f6ff;
+  background: #031121bc;
+  padding: 10px 15px;
+  font-size: 14px;
+  line-height: 20px;
+  border: 1px solid #92cbeb52;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+body:has(#boot:not([hidden]) button:not([hidden])) .info-link { display: flex }
+.info-link:hover {color: #53e6ff}
+@media(max-height:520px){
+ .info-link {left:auto;right:max(12px,env(safe-area-inset-right));top:8px;font-size:12px;padding:6px 10px}
+}
