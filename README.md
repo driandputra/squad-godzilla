@@ -1,60 +1,225 @@
 # Zilloria: Nightfall
 
-**Game aksi 3D untuk satu pemain di browser** · PC dan HP
+**3D Cinematic Voxel Destruction Game**
 
-![Zilloria di antara gedung-gedung Kairo Bay saat badai malam]
+![Zilloria Nightfall](./intro/nightfall.webp)
 
-Di tengah badai yang melanda Kairo Bay, kamu mengendalikan Zilloria, monster raksasa dengan sisik punggung yang menyala biru. **Runtuhkan 64 bangunan di enam distrik sebelum kesehatan Zilloria habis.**
+## Tentang Game
 
-Setiap gedung yang runtuh menyisakan puing panas. Kamu bisa menembak dari ujung jalan atau melompat ke tengah deretan gedung untuk menghantam beberapa sasaran sekaligus. Sebelum menyerang dari dekat, tentukan dulu ke mana kamu akan mundur.
+Zilloria: Nightfall adalah game aksi 3D berbasis web yang
+dikembangkan menggunakan Three.js dengan konsep voxel,
+penghancuran kota, dan atmosfer malam yang sinematik.
 
-## Mulai bermain
+Pemain mengendalikan Zilloria, monster raksasa dengan
+kemampuan energi atomik, di tengah kota metropolitan
+bernama Kairo Bay yang dilanda badai.
 
-1. Pilih **Masuk ke Game** di beranda. Setelah kota selesai dimuat, kamu bisa langsung bergerak.
-2. Arahkan kamera ke gedung pertama. Tahan **klik kiri** di PC atau **Beam** di HP sampai sinar biru keluar.
-3. Pantau **Health** dan **Atomic Energy** di kiri atas. Skor dan jumlah bangunan yang sudah runtuh terlihat di kanan atas.
+Game ini dirancang untuk memberikan pengalaman bermain
+yang imersif melalui efek visual, animasi karakter,
+penghancuran bangunan, dan audio atmosferik.
 
-## Kemampuan Zilloria
+Game dapat dimainkan melalui PC, laptop, maupun smartphone.
 
-| Atomic Breath | Jump Slam |
-| :--- | :--- |
-| ![Zilloria menembakkan sinar biru ke arah gedung](./intro/beam.webp) | ![Gelombang kejut menyebar saat Zilloria mendarat](./intro/stomp.webp) |
-| Tahan untuk mengisi daya, lalu terus tahan untuk menembak. Lepaskan agar energi terisi kembali. | Zilloria melompat dan menghantam tanah dengan kedua kaki. Semakin dekat gedung ke titik pendaratan, semakin besar kerusakannya. Waktu tunggu **3 detik**. |
+## Misi Permainan
 
-| Tail Smash | Roar |
-| :--- | :--- |
-| ![Ekor Zilloria menyapu bangunan di dekatnya](./intro/tail.webp) | ![Zilloria mengangkat kepala dan mengaum](./intro/roar.webp) |
-| Ayunkan ekor ke samping dan belakang. Atur posisi tubuh agar ekor menyentuh gedung yang kamu incar. Waktu tunggu **4 detik**. | Auman merusak bangunan di sekitar Zilloria sekaligus memulihkan hingga **12 HP**. Waktu tunggu **7 detik**. |
+Hancurkan 64 bangunan yang tersebar di enam distrik
+Kairo Bay sebelum kesehatan Zilloria habis.
 
-## Kontrol
+Gunakan berbagai kemampuan, kelola energi, hindari
+puing-puing berbahaya, dan raih skor setinggi mungkin.
 
-| Aksi | PC | HP |
-| --- | --- | --- |
-| Bergerak | `W` `A` `S` `D` | Geser joystick |
-| Berlari | Tahan `Shift` sambil bergerak | Ketuk **Sprint** atau dorong joystick ke tepi saat **Auto Sprint** aktif |
-| Melihat sekeliling | Gerakkan mouse atau tahan klik kanan sambil menggeser | Usap area permainan |
-| Mengatur jarak kamera | Gulir roda mouse | — |
-| Atomic Breath | Tahan klik kiri | Tahan dan geser **Beam** untuk membidik |
-| Jump Slam | `Spasi` | **Stomp** |
-| Tail Smash | `Q` | **Tail** |
-| Roar | `E` | **Roar** |
-| Jeda | `P` atau `Esc` | Ketuk ikon jeda |
-| Mulai ulang | `R` | Pilih **Restart** di menu jeda |
+## Fitur Utama
 
-## Menjelajahi Kairo Bay
+- Procedural 3D Voxel Character
+- Interactive Metropolitan City
+- Progressive Building Destruction
+- Cinematic Night Lighting
+- Dynamic Rain and Atmospheric Fog
+- Explosion and Particle Effects
+- Third-Person Camera
+- Adaptive Graphics Quality
+- Desktop and Mobile Controls
+- Immersive Sound Effects
+- Health and Energy System
+- Destruction Score System
 
-![Pemandangan dari atas jalanan dan gedung voxel di Kairo Bay](./intro/city.webp)
+## Kemampuan Karakter
 
-Enam distrik Kairo Bay meliputi **Harbor**, **Foundry**, **Hills**, **Exchange**, **Midtown**, dan **Electric Mile**. Di Midtown, gedung-gedung tinggi memberi peluang untuk meraih banyak poin. Di jalan sempit, manfaatkan kamera orang ketiga untuk memeriksa jarak ekor dari gedung di belakangmu.
+### 01. Atomic Breath
 
-### Perhitungan skor
+![Atomic Breath](./intro/beam.webp)
 
-Setiap bangunan memiliki empat tahap kerusakan. Setiap tahap bernilai **125 poin**. Saat bangunan runtuh, kamu juga mendapat bonus **500 poin per tingkat**.
+Serangan utama Zilloria berupa sinar energi atomik
+berwarna biru yang mampu menghancurkan bangunan.
 
-Meruntuhkan gedung empat tingkat dari kondisi utuh menghasilkan **2.500 poin**, dengan 500 poin dari empat tahap kerusakan dan 2.000 poin dari bonus runtuh.
+Tahan tombol serangan untuk mengisi energi dan
+menembakkan Atomic Breath ke arah target.
 
-### Tips bertahan hidup
+### 02. Jump Slam
 
-- **Jauhi puing selama lima detik pertama.** Kerusakan akibat panas paling besar sesaat setelah gedung runtuh.
-- **Gunakan Roar di tempat aman.** Kesehatan baru pulih sekitar satu detik setelah auman dimulai.
-- **Saat energi habis, lepaskan tombol serangan.** Sambil menunggu energi pulih, cari posisi untuk menyapu gedung terdekat dengan Tail Smash.
+![Jump Slam](./intro/stomp.webp)
+
+Zilloria melompat dan menghantam permukaan tanah
+menggunakan kedua kakinya.
+
+Serangan ini menghasilkan gelombang kejut, percikan
+air, puing-puing, dan kerusakan area di sekitarnya.
+
+**Cooldown:** 3 detik.
+
+### 03. Tail Smash
+
+![Tail Smash](./intro/tail.webp)
+
+Zilloria mengayunkan ekornya dengan kekuatan besar
+untuk menghancurkan bangunan di sekitarnya.
+
+Kemampuan ini efektif untuk menyerang beberapa
+bangunan dalam jarak dekat.
+
+**Cooldown:** 4 detik.
+
+### 04. Monster Roar
+
+![Monster Roar](./intro/roar.webp)
+
+Zilloria mengeluarkan auman dahsyat yang terinspirasi
+dari atmosfer film monster klasik.
+
+Auman menghasilkan gelombang kejut, merusak bangunan
+di sekitar, dan memulihkan hingga 12 HP.
+
+**Cooldown:** 7 detik.
+
+## Dunia Permainan
+
+![Kairo Bay](./intro/city.webp)
+
+Kairo Bay merupakan kota metropolitan bergaya voxel
+dengan atmosfer malam, hujan, kabut, pencahayaan neon,
+dan lingkungan yang dapat dihancurkan.
+
+Kota ini terdiri dari enam distrik:
+
+- Harbor
+- Foundry
+- Hills
+- Exchange
+- Midtown
+- Electric Mile
+
+Setiap distrik memiliki karakteristik lingkungan
+dan struktur bangunan yang berbeda.
+
+## Kontrol Desktop
+
+| Tombol | Fungsi |
+|--------|--------|
+| W, A, S, D | Bergerak |
+| Shift | Berlari |
+| Mouse | Mengatur kamera |
+| Scroll Mouse | Mengatur jarak kamera |
+| Hold Left Click | Atomic Breath |
+| Space | Jump Slam |
+| Q | Tail Smash |
+| E | Monster Roar |
+| P / ESC | Pause |
+| R | Restart |
+
+## Kontrol Mobile
+
+| Kontrol | Fungsi |
+|---------|--------|
+| Virtual Joystick | Bergerak |
+| Swipe Screen | Mengatur kamera |
+| Sprint | Berlari |
+| Hold Beam | Atomic Breath |
+| Stomp | Jump Slam |
+| Tail | Tail Smash |
+| Roar | Monster Roar |
+| Pause | Menjeda permainan |
+
+Untuk pengalaman bermain yang lebih nyaman,
+gunakan orientasi landscape pada smartphone.
+
+## Sistem Permainan
+
+### Health
+
+Menunjukkan jumlah kesehatan Zilloria.
+Permainan berakhir apabila kesehatan mencapai nol.
+
+### Atomic Energy
+
+Energi yang digunakan untuk mengaktifkan Atomic Breath.
+Energi akan terisi kembali ketika serangan dihentikan.
+
+### Destruction Score
+
+Skor diperoleh dengan merusak dan menghancurkan
+bangunan yang terdapat di dalam kota.
+
+- Setiap tahap kerusakan: 125 poin.
+- Bonus bangunan runtuh: 500 poin per tingkat.
+
+### Ability Cooldown
+
+Setiap kemampuan memiliki waktu pemulihan sebelum
+dapat digunakan kembali.
+
+## Teknologi
+
+- HTML5
+- CSS3
+- JavaScript
+- Three.js
+- WebGL
+- Web Audio API
+- Procedural Geometry
+- Responsive Web Design
+
+## Kompatibilitas
+
+Game dirancang untuk mendukung berbagai perangkat:
+
+- Desktop PC
+- Laptop
+- Android
+- iPhone
+- Tablet
+
+Kualitas grafis dapat disesuaikan dengan kemampuan
+perangkat agar pengalaman bermain tetap nyaman.
+
+## Tips Bermain
+
+- Gunakan Atomic Breath untuk menyerang dari jarak jauh.
+- Gunakan Jump Slam ketika dikelilingi bangunan.
+- Manfaatkan Tail Smash untuk serangan jarak dekat.
+- Gunakan Monster Roar untuk memulihkan kesehatan.
+- Hindari puing bangunan yang baru saja runtuh.
+- Perhatikan kesehatan dan energi selama bermain.
+- Sesuaikan kualitas grafis dengan kemampuan perangkat.
+
+## Development Team
+
+Zilloria: Nightfall dikembangkan sebagai proyek
+kelompok pengembangan game berbasis web.
+
+| No. | Nama |
+|-----|------|
+| 1 | Adrian Diva Syaputra |
+| 2 | Andreas Konipasema |
+| 3 | Agus Ferianto |
+| 4 | Davin Kriswanto |
+| 5 | M. Luthfi Anshari |
+| 6 | Nur Alamsyah |
+| 7 | Xaristo Julson Thenu |
+
+---
+
+**ZILLORIA: NIGHTFALL**
+
+*When the city falls, the legend awakens.*
+
+© 2026 Zilloria: Nightfall Development Team.
