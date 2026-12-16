@@ -42,21 +42,75 @@ addEventListener('resize', updateNav);
 updateNav();
 
 const full = el('#full');
-if (document.fullscreenEnabled) {
-  full.hidden = false;
-  full.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      full.hidden = true;
+
+// Tombol fullscreen di bawah Masuk ke Game
+const gameFull = full.cloneNode(true);
+gameFull.id = 'gameFull';
+gameFull.className = 'guide';
+gameFull.style.marginTop = '12px';
+
+el('#beranda .actions').after(gameFull);
+
+const fullscreenButtons = [full, gameFull];
+
+function updateFullscreenUI() {
+  const active =
+    document.fullscreenElement ||
+    document.webkitFullscreenElement;
+
+  const label = active
+    ? 'Keluar Layar Penuh'
+    : 'Layar Penuh';
+
+  fullscreenButtons.forEach(button => {
+    button.querySelector('span').textContent = label;
+    button.setAttribute('aria-label', label);
+  });
+}
+
+async function toggleFullscreen() {
+  try {
+    const root = document.documentElement;
+
+    if (
+      document.fullscreenElement ||
+      document.webkitFullscreenElement
+    ) {
+      await (
+        document.exitFullscreen ||
+        document.webkitExitFullscreen
+      ).call(document);
+    } else {
+      await (
+        root.requestFullscreen ||
+        root.webkitRequestFullscreen
+      ).call(root);
     }
+  } catch (error) {
+    console.error('Fullscreen gagal:', error);
+  }
+}
+
+if (
+  document.fullscreenEnabled ||
+  document.webkitFullscreenEnabled
+) {
+  fullscreenButtons.forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', toggleFullscreen);
   });
-  document.addEventListener('fullscreenchange', () => {
-    const label = document.fullscreenElement ? 'Keluar Layar Penuh' : 'Layar Penuh';
-    full.querySelector('span').textContent = label;
-    full.setAttribute('aria-label', label);
-  });
+
+  document.addEventListener(
+    'fullscreenchange',
+    updateFullscreenUI
+  );
+
+  document.addEventListener(
+    'webkitfullscreenchange',
+    updateFullscreenUI
+  );
+
+  updateFullscreenUI();
 }
 
 const guide = el('#guide');

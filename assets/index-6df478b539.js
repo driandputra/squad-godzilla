@@ -97,7 +97,11 @@ void main(){
   ${W("restart","Restart","play")}
   ${W("settings","Settings","settings")}
   ${W("controls","Controls","keys")}
+  <button class="full" data-action="fullscreen">
+  Fullscreen
+  </button>
   <button data-action="home">Kembali ke Beranda</button>
+
  </section>
  <section id="settings" hidden>
   <h2>Settings</h2>
